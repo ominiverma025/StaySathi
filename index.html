@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaySathi - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Fixed Header -->
+    <header class="fixed-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-home"></i>
+                    <span>StaySathi</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="team.html" class="nav-link">Our Team</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                    <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="userName">Rajesh Kumar</h4>
+                    <span id="userRole">Admin</span>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#dashboard" class="sidebar-link active"><i class="fas fa-tachometer-alt"></i> Dashboard Home</a></li>
+                <li><a href="#students" class="sidebar-link"><i class="fas fa-users"></i> Student Records</a></li>
+                <li><a href="#rooms" class="sidebar-link"><i class="fas fa-bed"></i> Room Allocation</a></li>
+                <li><a href="#fees" class="sidebar-link"><i class="fas fa-rupee-sign"></i> Fee Management</a></li>
+                <li><a href="#complaints" class="sidebar-link"><i class="fas fa-exclamation-circle"></i> Complaints</a></li>
+                <li><a href="#notices" class="sidebar-link"><i class="fas fa-bullhorn"></i> Notices</a></li>
+                <li><a href="#maintenance" class="sidebar-link"><i class="fas fa-tools"></i> Maintenance</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="dashboard-container">
+            <div class="welcome-section">
+                <h1>Welcome back, <span id="dashboardUserName">Rajesh Kumar</span>!</h1>
+                <p>Here's what's happening at StaySathi today.</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>342</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>89</h3>
+                        <p>Available Rooms</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Pending Requests</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>₹2,34,500</h3>
+                        <p>Monthly Collection</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <h2>Quick Search</h2>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search students, rooms, complaints..." class="search-input">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="notifications-section">
+                <h2>Recent Notifications</h2>
+                <div class="notification-list">
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-bell text-warning"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>New Complaint Received</h4>
+                            <p>Arjun Sharma reported AC not working in Room 201</p>
+                            <span class="notification-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-user-plus text-success"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>New Student Registration</h4>
+                            <p>Priya Patel has been assigned to Room 305</p>
+                            <span class="notification-time">5 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-rupee-sign text-info"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Fee Payment Received</h4>
+                            <p>Vikash Singh paid ₹15,000 for Room 104</p>
+                            <span class="notification-time">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Footer -->
+    <footer class="fixed-footer">
+        <div class="footer-container">
+            <p>&copy; 2025 StaySathi - Where Living Meets Comfort. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" onclick="showModal('termsModal')">Terms & Conditions</a>
+                <a href="#" onclick="showModal('privacyModal')">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('termsModal')">&times;</span>
+            <h2>Terms & Conditions</h2>
+            <div class="modal-body">
+                <h3>1. Accommodation Rules</h3>
+                <p>Students must follow all hostel rules and regulations as outlined by the management.</p>
+                
+                <h3>2. Payment Terms</h3>
+                <p>All fees must be paid within the specified due dates. Late payments may incur additional charges.</p>
+                
+                <h3>3. Maintenance Responsibilities</h3>
+                <p>Students are responsible for maintaining their rooms in good condition. Damages will be charged accordingly.</p>
+                
+                <h3>4. Conduct Guidelines</h3>
+                <p>Respectful behavior towards staff and fellow students is mandatory. Violations may lead to disciplinary action.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('privacyModal')">&times;</span>
+            <h2>Privacy Policy</h2>
+            <div class="modal-body">
+                <h3>Data Collection</h3>
+                <p>We collect necessary information for hostel management purposes including personal details, academic information, and payment records.</p>
+                
+                <h3>Data Usage</h3>
+                <p>Your information is used solely for hostel administration, communication, and providing better services.</p>
+                
+                <h3>Data Protection</h3>
+                <p>We implement appropriate security measures to protect your personal information from unauthorized access or disclosure.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
