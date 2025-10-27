@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaySathi - Login/Signup</title>
+    <link rel="stylesheet" href="/styles/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="login-body">
+    
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h1>Welcome to StaySathi</h1>
+                <p>Where Living Meets Comfort</p>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" name="username" required placeholder="Enter your username">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" required placeholder="Enter your password">
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="passwordEye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span class="btn-text">Sign In</span>
+                    <div class="btn-loader" id="btnLoader">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </button>
+                
+                <div class="error-message" id="errorMessage"></div>
+            </form>
+            
+            <div class="login-footer">
+                <p>Don't have an account? <a href="#" onclick="toggleForms()">Sign Up</a></p>
+            </div>
+        </div>
+        
+        <!-- Signup Card -->
+        <div class="login-card" id="signupCard" style="display: none;">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1>Create Account</h1>
+                <p>Join StaySathi Community</p>
+            </div>
+            
+            <form class="login-form" id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="signupName" name="name" required placeholder="Enter your full name">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupUsername">Username</label>
+                    <div class="input-group">
+                        <i class="fas fa-user-circle"></i>
+                        <input type="text" id="signupUsername" name="username" required placeholder="Choose a username">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signupPassword" name="password" required placeholder="Create a password">
+                        <button type="button" class="password-toggle" onclick="togglePasswordField('signupPassword', 'signupPasswordEye')">
+                            <i class="fas fa-eye" id="signupPasswordEye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                        <button type="button" class="password-toggle" onclick="togglePasswordField('confirmPassword', 'confirmPasswordEye')">
+                            <i class="fas fa-eye" id="confirmPasswordEye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <div class="input-group">
+                        <i class="fas fa-user-tag"></i>
+                        <select id="role" name="role" required>
+                            <option value="">Select your role</option>
+                            <option value="Student">Student</option>
+                            <option value="Faculty">Faculty</option>
+                            <option value="Warden">Warden</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span class="btn-text">Sign Up</span>
+                    <div class="btn-loader" id="signupBtnLoader">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </button>
+                
+                <div class="error-message" id="signupErrorMessage"></div>
+                <div class="success-message" id="signupSuccessMessage"></div>
+            </form>
+            
+            <div class="login-footer">
+                <p>Already have an account? <a href="#" onclick="toggleForms()">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('termsModal')">&times;</span>
+            <h2>Terms & Conditions</h2>
+            <div class="modal-body">
+                <h3>1. Accommodation Rules</h3>
+                <p>Students must follow all hostel rules and regulations as outlined by the management.</p>
+                
+                <h3>2. Payment Terms</h3>
+                <p>All fees must be paid within the specified due dates. Late payments may incur additional charges.</p>
+                
+                <h3>3. Maintenance Responsibilities</h3>
+                <p>Students are responsible for maintaining their rooms in good condition. Damages will be charged accordingly.</p>
+                
+                <h3>4. Conduct Guidelines</h3>
+                <p>Respectful behavior towards staff and fellow students is mandatory. Violations may lead to disciplinary action.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('privacyModal')">&times;</span>
+            <h2>Privacy Policy</h2>
+            <div class="modal-body">
+                <h3>Data Collection</h3>
+                <p>We collect necessary information for hostel management purposes including personal details, academic information, and payment records.</p>
+                
+                <h3>Data Usage</h3>
+                <p>Your information is used solely for hostel administration, communication, and providing better services.</p>
+                
+                <h3>Data Protection</h3>
+                <p>We implement appropriate security measures to protect your personal information from unauthorized access or disclosure.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/common/constants.js"></script>
+    <script src="/common/api-config.js"></script>
+    <script src="/scripts/script.js"></script>
+    <script src="/scripts/auth.js"></script>
+</body>
+</html>

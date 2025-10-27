@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaySathi - Warden Dashboard</title>
+    <link rel="stylesheet" href="/styles/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Section Navigation Styles */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Section Card Styles */
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .card-header h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .data-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .data-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .data-table .text-center {
+            text-align: center;
+        }
+        
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 0.875rem;
+        }
+        
+        /* Notices Section Styles */
+        .notices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .notice-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+        
+        .notice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .notice-card.notice-event {
+            border-left-color: #4CAF50;
+        }
+        
+        .notice-card.notice-important {
+            border-left-color: #FF5722;
+        }
+        
+        .notice-card.notice-info {
+            border-left-color: #2196F3;
+        }
+        
+        .notice-card.notice-success {
+            border-left-color: #FFC107;
+        }
+        
+        .notice-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .notice-event .notice-icon {
+            color: #4CAF50;
+        }
+        
+        .notice-important .notice-icon {
+            color: #FF5722;
+        }
+        
+        .notice-info .notice-icon {
+            color: #2196F3;
+        }
+        
+        .notice-success .notice-icon {
+            color: #FFC107;
+        }
+        
+        .notice-content h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .notice-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .notice-content ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .notice-content ul li {
+            margin: 8px 0;
+            color: #555;
+        }
+        
+        /* Maintenance Section Styles */
+        .maintenance-rules {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .rule-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .rule-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .rule-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .rule-header i {
+            font-size: 2rem;
+        }
+        
+        .rule-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+        
+        .rule-content {
+            padding: 25px;
+        }
+        
+        .rule-content h4 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .rule-content h4:first-child {
+            margin-top: 0;
+        }
+        
+        .rule-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .rule-content ul li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .rule-content ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .rule-emergency .rule-header {
+            background: linear-gradient(135deg, #FF5722 0%, #E91E63 100%);
+        }
+        
+        .rule-emergency .rule-content h4 {
+            color: #FF5722;
+        }
+        
+        .rule-emergency .rule-content ul li:before {
+            content: "☎";
+        }
+        
+        /* Complaints Grid */
+        .complaints-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .complaint-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+        
+        .complaint-card.status-pending {
+            border-left-color: #FFC107;
+        }
+        
+        .complaint-card.status-in-progress {
+            border-left-color: #2196F3;
+        }
+        
+        .complaint-card.status-resolved {
+            border-left-color: #4CAF50;
+        }
+        
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+        
+        .complaint-title {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .complaint-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .complaint-status.pending {
+            background-color: #FFF3CD;
+            color: #856404;
+        }
+        
+        .complaint-status.in-progress {
+            background-color: #D1ECF1;
+            color: #0C5460;
+        }
+        
+        .complaint-status.resolved {
+            background-color: #D4EDDA;
+            color: #155724;
+        }
+        
+        .complaint-body {
+            color: #666;
+            margin-bottom: 12px;
+        }
+        
+        .complaint-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        /* Badge Styles */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge-success {
+            background-color: #D4EDDA;
+            color: #155724;
+        }
+        
+        .badge-warning {
+            background-color: #FFF3CD;
+            color: #856404;
+        }
+        
+        .badge-danger {
+            background-color: #F8D7DA;
+            color: #721C24;
+        }
+        
+        .badge-info {
+            background-color: #D1ECF1;
+            color: #0C5460;
+        }
+        
+        .text-danger {
+            color: #DC3545;
+        }
+        
+        .text-success {
+            color: #28A745;
+        }
+        
+        .text-warning {
+            color: #FFC107;
+        }
+        
+        .text-info {
+            color: #17A2B8;
+        }
+        
+        @media (max-width: 768px) {
+            .notices-grid,
+            .maintenance-rules {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Header -->
+    <header class="fixed-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-home"></i>
+                    <span>StaySathi</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="warden-dashboard.html" class="nav-link active">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="team.html" class="nav-link">Our Team</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                    <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="userName">Rajesh Kumar</h4>
+                    <span id="userRole">Admin</span>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="javascript:void(0)" onclick="showSection('dashboard')" class="sidebar-link active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard Home</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('students')" class="sidebar-link" data-section="students"><i class="fas fa-users"></i> Student Records</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('rooms')" class="sidebar-link" data-section="rooms"><i class="fas fa-bed"></i> Room Allocation</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('fees')" class="sidebar-link" data-section="fees"><i class="fas fa-rupee-sign"></i> Fee Management</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('complaints')" class="sidebar-link" data-section="complaints"><i class="fas fa-exclamation-circle"></i> Complaints</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('notices')" class="sidebar-link" data-section="notices"><i class="fas fa-bullhorn"></i> Notices</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('maintenance')" class="sidebar-link" data-section="maintenance"><i class="fas fa-tools"></i> Maintenance</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="dashboard-container">
+            
+            <!-- Dashboard Home Section -->
+            <div id="section-dashboard" class="content-section active">
+                <div class="welcome-section">
+                    <h1>Welcome back, <span id="dashboardUserName">Rajesh Kumar</span>!</h1>
+                    <p>Here's what's happening at StaySathi today.</p>
+                </div>
+
+                <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>342</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>89</h3>
+                        <p>Available Rooms</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Pending Requests</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>₹2,34,500</h3>
+                        <p>Monthly Collection</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <h2>Quick Search</h2>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search students, rooms, complaints..." class="search-input">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="notifications-section">
+                <h2>Recent Notifications</h2>
+                <div class="notification-list">
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-bell text-warning"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>New Complaint Received</h4>
+                            <p>Arjun Sharma reported AC not working in Room 201</p>
+                            <span class="notification-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-user-plus text-success"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>New Student Registration</h4>
+                            <p>Priya Patel has been assigned to Room 305</p>
+                            <span class="notification-time">5 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-rupee-sign text-info"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Fee Payment Received</h4>
+                            <p>Vikash Singh paid ₹15,000 for Room 104</p>
+                            <span class="notification-time">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                <!-- Quick Room Actions -->
+                <div class="room-allocation-section">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="showAddRoomModal()">
+                            <i class="fas fa-plus"></i> Add Room
+                        </button>
+                        <button class="btn btn-success" onclick="showAllocateRoomModal()">
+                            <i class="fas fa-bed"></i> Allocate Room
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- End Dashboard Home Section -->
+
+            <!-- Student Records Section -->
+            <div id="section-students" class="content-section" style="display: none;">
+                <h2><i class="fas fa-users"></i> Student Records</h2>
+                <div class="section-card">
+                    <div class="card-header">
+                        <h3>All Students</h3>
+                        <button class="btn btn-primary btn-sm" onclick="loadAllStudents()">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Username</th>
+                                    <th>Room</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                                <tr>
+                                    <td colspan="6" class="text-center">Loading students...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- End Student Records Section -->
+
+            <!-- Room Allocation Section -->
+            <div id="section-rooms" class="content-section" style="display: none;">
+                <h2><i class="fas fa-bed"></i> Room Allocation Management</h2>
+                <div class="section-card">
+                    <div class="card-header">
+                        <h3>Manage Rooms</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="showAddRoomModal()">
+                                <i class="fas fa-plus"></i> Add Room
+                            </button>
+                            <button class="btn btn-success" onclick="showAllocateRoomModal()">
+                                <i class="fas fa-bed"></i> Allocate Room
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Room Number</th>
+                                    <th>Status</th>
+                                    <th>Allocated To</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="roomTableBody">
+                                <tr>
+                                    <td colspan="4" class="text-center">Loading rooms...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- End Room Allocation Section -->
+
+            <!-- Fee Management Section -->
+            <div id="section-fees" class="content-section" style="display: none;">
+                <h2><i class="fas fa-rupee-sign"></i> Fee Management</h2>
+                <div class="section-card">
+                    <div class="card-header">
+                        <h3>Students with Pending Fees</h3>
+                        <button class="btn btn-primary btn-sm" onclick="loadPendingFees()">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Room</th>
+                                    <th>Allotted Fee</th>
+                                    <th>Paid Amount</th>
+                                    <th>Pending Fee</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feeTableBody">
+                                <tr>
+                                    <td colspan="7" class="text-center">Loading pending fees...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- End Fee Management Section -->
+
+            <!-- Complaints Section -->
+            <div id="section-complaints" class="content-section" style="display: none;">
+                <h2><i class="fas fa-exclamation-circle"></i> Complaints Management</h2>
+                <div class="section-card">
+                    <div class="card-header">
+                        <h3>All Complaints</h3>
+                        <button class="btn btn-primary btn-sm" onclick="loadAllComplaints()">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="complaints-grid" id="complaintsContainer">
+                        <p class="text-center">Loading complaints...</p>
+                    </div>
+                </div>
+            </div>
+            <!-- End Complaints Section -->
+
+            <!-- Notices Section -->
+            <div id="section-notices" class="content-section" style="display: none;">
+                <h2><i class="fas fa-bullhorn"></i> Hostel Notices & Events</h2>
+                <div class="notices-grid">
+                    <div class="notice-card notice-event">
+                        <div class="notice-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="notice-content">
+                            <h3>Christmas Celebration 2025</h3>
+                            <p class="notice-date"><i class="fas fa-calendar"></i> December 25, 2025</p>
+                            <p>Join us for a grand Christmas celebration! Activities include:</p>
+                            <ul>
+                                <li>Secret Santa gift exchange</li>
+                                <li>Christmas carol singing</li>
+                                <li>Special dinner at 7 PM</li>
+                                <li>Christmas movie marathon</li>
+                            </ul>
+                            <p><strong>Registration:</strong> Contact warden office by Dec 20</p>
+                        </div>
+                    </div>
+
+                    <div class="notice-card notice-event">
+                        <div class="notice-icon">
+                            <i class="fas fa-sparkles"></i>
+                        </div>
+                        <div class="notice-content">
+                            <h3>Diwali Festival Celebration</h3>
+                            <p class="notice-date"><i class="fas fa-calendar"></i> October 30-31, 2025</p>
+                            <p>Celebrate the festival of lights with:</p>
+                            <ul>
+                                <li>Diya decoration competition</li>
+                                <li>Rangoli making contest</li>
+                                <li>Special Diwali dinner</li>
+                                <li>Fireworks display (8 PM)</li>
+                                <li>Traditional sweet distribution</li>
+                            </ul>
+                            <p><strong>Note:</strong> Follow safety guidelines for celebrations</p>
+                        </div>
+                    </div>
+
+                    <div class="notice-card notice-event">
+                        <div class="notice-icon">
+                            <i class="fas fa-champagne-glasses"></i>
+                        </div>
+                        <div class="notice-content">
+                            <h3>New Year 2026 Party</h3>
+                            <p class="notice-date"><i class="fas fa-calendar"></i> December 31, 2025</p>
+                            <p>Ring in the New Year with style!</p>
+                            <ul>
+                                <li>DJ Night from 9 PM</li>
+                                <li>Countdown celebration at midnight</li>
+                                <li>Buffet dinner (10 PM onwards)</li>
+                                <li>Games and prizes</li>
+                                <li>Photo booth with props</li>
+                            </ul>
+                            <p><strong>Timing:</strong> 9 PM - 1 AM | <strong>Dress Code:</strong> Party wear</p>
+                        </div>
+                    </div>
+
+                    <div class="notice-card notice-important">
+                        <div class="notice-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="notice-content">
+                            <h3>Important: Hostel Maintenance</h3>
+                            <p class="notice-date"><i class="fas fa-calendar"></i> December 15, 2025</p>
+                            <p>Water supply will be temporarily suspended for maintenance:</p>
+                            <ul>
+                                <li>Time: 8 AM - 12 PM</li>
+                                <li>Please store water in advance</li>
+                                <li>Common washrooms will remain closed</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="notice-card notice-info">
+                        <div class="notice-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="notice-content">
+                            <h3>Semester Break Notice</h3>
+                            <p class="notice-date"><i class="fas fa-calendar"></i> December 20, 2025 - January 5, 2026</p>
+                            <p>Winter break arrangements:</p>
+                            <ul>
+                                <li>Hostel will remain open for students who wish to stay</li>
+                                <li>Inform warden if staying during break</li>
+                                <li>Mess will serve limited menu</li>
+                                <li>Report back by January 5, 2026</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="notice-card notice-success">
+                        <div class="notice-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="notice-content">
+                            <h3>Annual Sports Day</h3>
+                            <p class="notice-date"><i class="fas fa-calendar"></i> January 15, 2026</p>
+                            <p>Participate in inter-hostel sports competition:</p>
+                            <ul>
+                                <li>Cricket, Football, Badminton, Chess</li>
+                                <li>Registration open till January 10</li>
+                                <li>Exciting prizes for winners</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Notices Section -->
+
+            <!-- Maintenance Section -->
+            <div id="section-maintenance" class="content-section" style="display: none;">
+                <h2><i class="fas fa-tools"></i> Hostel Maintenance Rules & Instructions</h2>
+                
+                <div class="maintenance-rules">
+                    <div class="rule-card">
+                        <div class="rule-header">
+                            <i class="fas fa-bed"></i>
+                            <h3>Room Maintenance</h3>
+                        </div>
+                        <div class="rule-content">
+                            <h4>Daily Responsibilities:</h4>
+                            <ul>
+                                <li>Keep your room clean and organized</li>
+                                <li>Make your bed daily</li>
+                                <li>Dispose of garbage in designated bins</li>
+                                <li>Ventilate room by opening windows</li>
+                            </ul>
+                            <h4>Weekly Tasks:</h4>
+                            <ul>
+                                <li>Mop the floor thoroughly</li>
+                                <li>Clean windows and mirrors</li>
+                                <li>Wash bed sheets and curtains</li>
+                                <li>Organize cupboards and study area</li>
+                            </ul>
+                            <h4>Important Notes:</h4>
+                            <ul>
+                                <li>Report any damage immediately to warden</li>
+                                <li>Do not paste posters directly on walls</li>
+                                <li>Avoid overloading electrical outlets</li>
+                                <li>Damage costs will be deducted from deposit</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-header">
+                            <i class="fas fa-sink"></i>
+                            <h3>Bathroom & Hygiene</h3>
+                        </div>
+                        <div class="rule-content">
+                            <h4>Daily Maintenance:</h4>
+                            <ul>
+                                <li>Clean bathroom after every use</li>
+                                <li>Keep drainage clear of hair and debris</li>
+                                <li>Use bathroom cleaners regularly</li>
+                                <li>Maintain proper ventilation</li>
+                            </ul>
+                            <h4>Water Conservation:</h4>
+                            <ul>
+                                <li>Report leaking taps immediately</li>
+                                <li>Turn off taps when not in use</li>
+                                <li>Limit shower time to 10 minutes</li>
+                                <li>Use bucket for washing when possible</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Electrical Safety</h3>
+                        </div>
+                        <div class="rule-content">
+                            <h4>Safety Rules:</h4>
+                            <ul>
+                                <li>Turn off lights and fans when leaving room</li>
+                                <li>Unplug chargers and appliances when not in use</li>
+                                <li>Do not use high-wattage appliances (heaters, irons)</li>
+                                <li>Report flickering lights or sparking outlets</li>
+                                <li>Never tamper with electrical fittings</li>
+                            </ul>
+                            <h4>Prohibited Items:</h4>
+                            <ul>
+                                <li>Electric heaters and geysers</li>
+                                <li>Cooking appliances (hotplates, induction cookers)</li>
+                                <li>Extension cords with multiple devices</li>
+                                <li>Candles and incense sticks (fire hazard)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-header">
+                            <i class="fas fa-recycle"></i>
+                            <h3>Waste Management</h3>
+                        </div>
+                        <div class="rule-content">
+                            <h4>Segregation Rules:</h4>
+                            <ul>
+                                <li><strong>Green Bin:</strong> Wet/organic waste (food, peels)</li>
+                                <li><strong>Blue Bin:</strong> Dry/recyclable waste (paper, plastic, metal)</li>
+                                <li><strong>Red Bin:</strong> Hazardous waste (batteries, electronics)</li>
+                            </ul>
+                            <h4>Best Practices:</h4>
+                            <ul>
+                                <li>Empty room dustbins daily</li>
+                                <li>Tie garbage bags before disposal</li>
+                                <li>Use designated disposal times (7-8 AM, 7-8 PM)</li>
+                                <li>Do not litter in corridors or common areas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-header">
+                            <i class="fas fa-users"></i>
+                            <h3>Common Area Maintenance</h3>
+                        </div>
+                        <div class="rule-content">
+                            <h4>Shared Responsibilities:</h4>
+                            <ul>
+                                <li>Keep corridors and staircases clean</li>
+                                <li>Return common room items after use</li>
+                                <li>Maintain silence after 10 PM</li>
+                                <li>Report any issues in common areas</li>
+                            </ul>
+                            <h4>TV Room / Study Room:</h4>
+                            <ul>
+                                <li>Clean up after yourself</li>
+                                <li>Do not move furniture without permission</li>
+                                <li>Keep noise levels low</li>
+                                <li>First come, first served policy</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-header">
+                            <i class="fas fa-clipboard-check"></i>
+                            <h3>Inspection & Penalties</h3>
+                        </div>
+                        <div class="rule-content">
+                            <h4>Room Inspections:</h4>
+                            <ul>
+                                <li>Weekly surprise inspections by warden</li>
+                                <li>Monthly detailed inspections</li>
+                                <li>Pre-vacation mandatory check</li>
+                                <li>Students must be cooperative during inspections</li>
+                            </ul>
+                            <h4>Penalty Structure:</h4>
+                            <ul>
+                                <li><strong>1st Warning:</strong> Verbal warning and 24-hour notice</li>
+                                <li><strong>2nd Warning:</strong> Written warning and ₹500 fine</li>
+                                <li><strong>3rd Warning:</strong> ₹1000 fine and parent notification</li>
+                                <li><strong>Severe Cases:</strong> Hostel expulsion and deposit forfeiture</li>
+                            </ul>
+                            <h4>Damage Charges:</h4>
+                            <ul>
+                                <li>Broken furniture: Actual cost + 20%</li>
+                                <li>Wall damage: ₹500 - ₹2000</li>
+                                <li>Plumbing damage: Actual repair cost</li>
+                                <li>Electrical damage: Actual cost + labor</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="rule-card rule-emergency">
+                        <div class="rule-header">
+                            <i class="fas fa-phone-alt"></i>
+                            <h3>Emergency Contacts</h3>
+                        </div>
+                        <div class="rule-content">
+                            <h4>Important Numbers:</h4>
+                            <ul>
+                                <li><strong>Warden Office:</strong> +91 98765 43210</li>
+                                <li><strong>Security:</strong> +91 98765 43211</li>
+                                <li><strong>Maintenance:</strong> +91 98765 43212</li>
+                                <li><strong>Medical Emergency:</strong> +91 98765 43213</li>
+                                <li><strong>Fire Emergency:</strong> 101</li>
+                                <li><strong>Police:</strong> 100</li>
+                                <li><strong>Ambulance:</strong> 108</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Maintenance Section -->
+
+        </div>
+    </main>
+
+    <!-- Fixed Footer -->
+    <footer class="fixed-footer">
+        <div class="footer-container">
+            <p>&copy; 2025 StaySathi - Where Living Meets Comfort. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" onclick="showModal('termsModal')">Terms & Conditions</a>
+                <a href="#" onclick="showModal('privacyModal')">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('termsModal')">&times;</span>
+            <h2>Terms & Conditions</h2>
+            <div class="modal-body">
+                <h3>1. Accommodation Rules</h3>
+                <p>Students must follow all hostel rules and regulations as outlined by the management.</p>
+                
+                <h3>2. Payment Terms</h3>
+                <p>All fees must be paid within the specified due dates. Late payments may incur additional charges.</p>
+                
+                <h3>3. Maintenance Responsibilities</h3>
+                <p>Students are responsible for maintaining their rooms in good condition. Damages will be charged accordingly.</p>
+                
+                <h3>4. Conduct Guidelines</h3>
+                <p>Respectful behavior towards staff and fellow students is mandatory. Violations may lead to disciplinary action.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('privacyModal')">&times;</span>
+            <h2>Privacy Policy</h2>
+            <div class="modal-body">
+                <h3>Data Collection</h3>
+                <p>We collect necessary information for hostel management purposes including personal details, academic information, and payment records.</p>
+                
+                <h3>Data Usage</h3>
+                <p>Your information is used solely for hostel administration, communication, and providing better services.</p>
+                
+                <h3>Data Protection</h3>
+                <p>We implement appropriate security measures to protect your personal information from unauthorized access or disclosure.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Room Modal -->
+    <div id="addRoomModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('addRoomModal')">&times;</span>
+            <h2>Add New Room</h2>
+            <form id="addRoomForm" class="modal-form">
+                <div class="form-group">
+                    <label for="roomName">Room Name/Number</label>
+                    <input type="text" id="roomName" name="roomName" required placeholder="e.g., Room 101">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Room</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Allocate Room Modal -->
+    <div id="allocateRoomModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('allocateRoomModal')">&times;</span>
+            <h2>Allocate Room to Student</h2>
+            <form id="allocateRoomForm" class="modal-form">
+                <div class="form-group">
+                    <label for="studentSelect">Select Student</label>
+                    <select id="studentSelect" name="studentId" required>
+                        <option value="">Loading students...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="roomSelect">Select Room</label>
+                    <select id="roomSelect" name="roomId" required>
+                        <option value="">Loading rooms...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dateOfJoin">Date of Join</label>
+                    <input type="date" id="dateOfJoin" name="dateOfJoin" required>
+                </div>
+                <div class="form-group">
+                    <label for="dateToLeave">Date to Leave (Optional)</label>
+                    <input type="date" id="dateToLeave" name="dateToLeave">
+                </div>
+                <div class="form-group">
+                    <label for="allotedFee">Allotted Fee (₹)</label>
+                    <input type="number" id="allotedFee" name="allotedFee" required placeholder="e.g., 15000" step="0.01">
+                </div>
+                <button type="submit" class="btn btn-success">Allocate Room</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/common/constants.js"></script>
+    <script src="/common/api-config.js"></script>
+    <script src="/scripts/script.js"></script>
+    <script src="/scripts/auth.js"></script>
+    <script src="/scripts/dashboard-api.js"></script>
+    <script src="/scripts/warden-dashboard.js"></script>
+</body>
+</html>

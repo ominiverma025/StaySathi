@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaySathi - Contact Us</title>
+    <link rel="stylesheet" href="../styles/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Fixed Header -->
+    <header class="fixed-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-home"></i>
+                    <span>StaySathi</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="team.html" class="nav-link">Our Team</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact Us</a></li>
+                    <li><a href="login.html" class="nav-link">Login</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Get in Touch</h1>
+                <p>We're here to help and answer any questions you might have</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <section class="contact-section">
+                <div class="contact-grid">
+                    <div class="contact-form-container">
+                        <h2>Send us a Message</h2>
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                    <span class="error-text" id="firstNameError"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                    <span class="error-text" id="lastNameError"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" required>
+                                    <span class="error-text" id="emailError"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone">
+                                    <span class="error-text" id="phoneError"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="admission">Admission Inquiry</option>
+                                    <option value="fees">Fee Information</option>
+                                    <option value="facilities">Facilities & Amenities</option>
+                                    <option value="complaint">Complaint/Issue</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <span class="error-text" id="subjectError"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" name="message" rows="6" required placeholder="Please provide details about your inquiry..."></textarea>
+                                <span class="error-text" id="messageError"></span>
+                            </div>
+                            
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="newsletter" name="newsletter">
+                                    <span class="checkmark"></span>
+                                    Subscribe to our newsletter for updates and announcements
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <span class="btn-text">Send Message</span>
+                                <div class="btn-loader" id="contactBtnLoader">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </div>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h3>Visit Us</h3>
+                            <p>123 College Road<br>University Area<br>Mumbai, Maharashtra 400001<br>India</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h3>Call Us</h3>
+                            <p>Main Office: +91 22 1234 5678<br>Emergency: +91 98765 43210<br>Admissions: +91 22 1234 5679</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3>Email Us</h3>
+                            <p>info@staysathi.com<br>admissions@staysathi.com<br>support@staysathi.com</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3>Office Hours</h3>
+                            <p>Monday - Friday: 9:00 AM - 7:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed<br><em>24/7 Emergency Support</em></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="map-section">
+                <h2>Find Us on Map</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>Interactive Map</p>
+                        <small>Location: Mumbai, Maharashtra</small>
+                    </div>
+                </div>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h4>What are the admission requirements?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Students must be enrolled in a recognized college/university. Required documents include admission letter, ID proof, address proof, and guardian consent form.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h4>What facilities are included in the fees?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Fees include accommodation, meals, Wi-Fi, laundry, 24/7 security, housekeeping, and access to common areas like gym, study rooms, and recreation facilities.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h4>Is there a security deposit required?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, a refundable security deposit of ₹15,000 is required at the time of admission. This will be refunded upon checkout after deducting any damages, if applicable.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h4>What are the visiting hours for guests?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Guest visiting hours are from 10:00 AM to 8:00 PM daily. All visitors must register at the reception and carry valid ID proof. Overnight stays require prior approval.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="modal-header">
+                <i class="fas fa-check-circle text-success"></i>
+                <h2>Message Sent Successfully!</h2>
+            </div>
+            <div class="modal-body">
+                <p>Thank you for contacting us. We have received your message and will get back to you within 24 hours.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="hideModal('successModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Footer -->
+    <footer class="fixed-footer">
+        <div class="footer-container">
+            <p>&copy; 2025 StaySathi - Where Living Meets Comfort. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" onclick="showModal('termsModal')">Terms & Conditions</a>
+                <a href="#" onclick="showModal('privacyModal')">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('termsModal')">&times;</span>
+            <h2>Terms & Conditions</h2>
+            <div class="modal-body">
+                <h3>1. Accommodation Rules</h3>
+                <p>Students must follow all hostel rules and regulations as outlined by the management.</p>
+                
+                <h3>2. Payment Terms</h3>
+                <p>All fees must be paid within the specified due dates. Late payments may incur additional charges.</p>
+                
+                <h3>3. Maintenance Responsibilities</h3>
+                <p>Students are responsible for maintaining their rooms in good condition. Damages will be charged accordingly.</p>
+                
+                <h3>4. Conduct Guidelines</h3>
+                <p>Respectful behavior towards staff and fellow students is mandatory. Violations may lead to disciplinary action.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('privacyModal')">&times;</span>
+            <h2>Privacy Policy</h2>
+            <div class="modal-body">
+                <h3>Data Collection</h3>
+                <p>We collect necessary information for hostel management purposes including personal details, academic information, and payment records.</p>
+                
+                <h3>Data Usage</h3>
+                <p>Your information is used solely for hostel administration, communication, and providing better services.</p>
+                
+                <h3>Data Protection</h3>
+                <p>We implement appropriate security measures to protect your personal information from unauthorized access or disclosure.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../common/constants.js"></script>
+    <script src="../../common/api-config.js"></script>
+    <script src="../scripts/script.js"></script>
+    <script src="../scripts/contact-form.js"></script>
+</body>
+</html>

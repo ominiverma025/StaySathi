@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StaySathi - Login</title>
-    <link rel="stylesheet" href="style.css">
+    <title>StaySathi - Login/Signup</title>
+    <link rel="stylesheet" href="../styles/style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body class="login-body">
@@ -59,13 +59,88 @@
             </form>
             
             <div class="login-footer">
-                <p>Don't have an account? <a href="#">Contact Administrator</a></p>
+                <p>Don't have an account? <a href="#" onclick="toggleForms()">Sign Up</a></p>
             </div>
         </div>
         
-       
-
-    
+        <!-- Signup Card -->
+        <div class="login-card" id="signupCard" style="display: none;">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1>Create Account</h1>
+                <p>Join StaySathi Community</p>
+            </div>
+            
+            <form class="login-form" id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="signupName" name="name" required placeholder="Enter your full name">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupUsername">Username</label>
+                    <div class="input-group">
+                        <i class="fas fa-user-circle"></i>
+                        <input type="text" id="signupUsername" name="username" required placeholder="Choose a username">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signupPassword" name="password" required placeholder="Create a password">
+                        <button type="button" class="password-toggle" onclick="togglePasswordField('signupPassword', 'signupPasswordEye')">
+                            <i class="fas fa-eye" id="signupPasswordEye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                        <button type="button" class="password-toggle" onclick="togglePasswordField('confirmPassword', 'confirmPasswordEye')">
+                            <i class="fas fa-eye" id="confirmPasswordEye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <div class="input-group">
+                        <i class="fas fa-user-tag"></i>
+                        <select id="role" name="role" required>
+                            <option value="">Select your role</option>
+                            <option value="Student">Student</option>
+                            <option value="Faculty">Faculty</option>
+                            <option value="Warden">Warden</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span class="btn-text">Sign Up</span>
+                    <div class="btn-loader" id="signupBtnLoader">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </button>
+                
+                <div class="error-message" id="signupErrorMessage"></div>
+                <div class="success-message" id="signupSuccessMessage"></div>
+            </form>
+            
+            <div class="login-footer">
+                <p>Already have an account? <a href="#" onclick="toggleForms()">Sign In</a></p>
+            </div>
+        </div>
+    </div>
 
     <!-- Terms Modal -->
     <div id="termsModal" class="modal">
@@ -106,6 +181,9 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="../../common/constants.js"></script>
+    <script src="../../common/api-config.js"></script>
+    <script src="../scripts/script.js"></script>
+    <script src="../scripts/auth.js"></script>
 </body>
 </html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaySathi - Faculty Dashboard</title>
+    <link rel="stylesheet" href="/styles/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Fixed Header -->
+    <header class="fixed-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-home"></i>
+                    <span>StaySathi</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#" class="nav-link active">Dashboard</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="team.html" class="nav-link">Our Team</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                    <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="userName">Faculty Name</h4>
+                    <span id="userRole">Faculty</span>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#dashboard" class="sidebar-link active"><i class="fas fa-tachometer-alt"></i> Dashboard Home</a></li>
+                <li><a href="#room-details" class="sidebar-link"><i class="fas fa-bed"></i> My Room</a></li>
+                <li><a href="#complaints" class="sidebar-link"><i class="fas fa-exclamation-circle"></i> My Complaints</a></li>
+                <li><a href="#profile" class="sidebar-link"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="dashboard-container">
+            <div class="welcome-section">
+                <h1>Welcome, <span id="dashboardUserName">Faculty</span>!</h1>
+                <p>Manage your hostel room and raise complaints here.</p>
+            </div>
+
+            <!-- Room Details Section -->
+            <div class="room-details-section">
+                <h2>My Room Details</h2>
+                <div id="roomDetailsCard" class="info-card">
+                    <p class="loading-text">Loading room details...</p>
+                </div>
+            </div>
+
+            <!-- Complaints Section -->
+            <div class="complaints-section">
+                <h2>My Complaints</h2>
+                <button class="btn btn-primary" onclick="showRaiseComplaintModal()">
+                    <i class="fas fa-plus"></i> Raise Complaint
+                </button>
+                <div id="complaintsList" class="complaints-list">
+                    <p class="loading-text">Loading complaints...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Footer -->
+    <footer class="fixed-footer">
+        <div class="footer-container">
+            <p>&copy; 2025 StaySathi - Where Living Meets Comfort. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Raise Complaint Modal -->
+    <div id="raiseComplaintModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideComplaintModal()">&times;</span>
+            <h2>Raise a Complaint</h2>
+            <form id="raiseComplaintForm" class="modal-form">
+                <div class="form-group">
+                    <label for="complaintTitle">Complaint Type</label>
+                    <select id="complaintTitle" name="title" required>
+                        <option value="">Select complaint type</option>
+                        <option value="ELECTRICITY_ISSUE">Electricity Issue</option>
+                        <option value="WIFI_ISSUE">WiFi Issue</option>
+                        <option value="CLEANLINESS_ISSUE">Cleanliness Issue</option>
+                        <option value="PLUMBING_ISSUE">Plumbing Issue</option>
+                        <option value="RAGGING_ISSUE">Ragging Issue</option>
+                        <option value="MESS_ISSUE">Mess Issue</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="complaintDescription">Description</label>
+                    <textarea id="complaintDescription" name="description" rows="5" required placeholder="Describe your complaint in detail..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Complaint</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/common/constants.js"></script>
+    <script src="/common/api-config.js"></script>
+    <script src="/scripts/script.js"></script>
+    <script src="/scripts/auth.js"></script>
+    <script src="/scripts/dashboard-api.js"></script>
+    <script src="/scripts/faculty-dashboard.js"></script>
+</body>
+</html>
+

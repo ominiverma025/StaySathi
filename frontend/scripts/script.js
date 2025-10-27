@@ -101,7 +101,7 @@ function setupEventListeners() {
             e.preventDefault();
             setActiveSidebarLink(this);
             // Here you would load the appropriate content
-            showNotification('Feature coming soon!', 'info');
+            // showNotification('Feature coming soon!', 'info');
         });
     });
     
